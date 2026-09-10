@@ -1,0 +1,46 @@
+---
+import ThemeSwitch from "@/components/ThemeSwitch.astro";
+import { basics } from "@cv";
+
+interface Props {
+  backHref: string;
+  backLabel: string;
+}
+
+const { backHref, backLabel } = Astro.props;
+---
+
+<header
+  class="flex items-center justify-between gap-4 border-b border-skin-muted/40 pb-4"
+>
+  <a
+    href={backHref}
+    class="group inline-flex items-center gap-2 text-sm text-skin-muted transition-colors hover:text-skin-hue"
+  >
+    <span
+      class="inline-flex size-8 items-center justify-center rounded-md ring-1 ring-skin-muted/60 transition-colors group-hover:bg-skin-button-accent group-hover:text-skin-inverted group-hover:ring-transparent"
+      aria-hidden="true"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m15 18-6-6 6-6"></path>
+      </svg>
+    </span>
+    <span>
+      <span class="block text-xs uppercase tracking-wider text-skin-muted/80"
+        >{basics.name}</span
+      >
+      {backLabel}
+    </span>
+  </a>
+  <ThemeSwitch />
+</header>

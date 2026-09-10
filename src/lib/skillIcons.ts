@@ -24,9 +24,8 @@ import AndroidStudio from "@/icons/androidStudio.astro";
 import AI from "@/icons/ai.astro";
 import XML from "@/icons/XML.astro";
 import Laravel from "@/icons/Laravel.astro";
-import Java from "@/icons/java.astro";
 
-export const SKILL_ICONS: Record<string, AstroComponentFactory> = {
+const SKILL_ICONS: Record<string, AstroComponentFactory> = {
   HTML,
   CSS,
   JavaScript,
@@ -52,10 +51,9 @@ export const SKILL_ICONS: Record<string, AstroComponentFactory> = {
   ReactNative: React,
   CSharp,
   Laravel,
-  Java,
 };
 
-export const SKILL_NAME_TO_ICON: Record<string, string> = {
+const SKILL_NAME_TO_ICON: Record<string, string> = {
   XML: "XML",
   "Android Studio": "AndroidStudio",
   "Next.js": "Next",
@@ -65,7 +63,7 @@ export const SKILL_NAME_TO_ICON: Record<string, string> = {
   "Node.js": "Node",
 };
 
-export function getSkillIconKey(skillName: string): string {
+function getSkillIconKey(skillName: string): string {
   return SKILL_NAME_TO_ICON[skillName] || skillName.replace(/\s+/g, "");
 }
 

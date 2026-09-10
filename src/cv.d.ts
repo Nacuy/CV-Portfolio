@@ -6,18 +6,6 @@ export interface CV {
   languages: Array<Languages>;
   interests: Array<Interests>;
   projects: Array<Projects>;
-  currently: Array<Currently>;
-  volunteer?: Array<Volunteer>;
-  awards?: Array<Awards>;
-  certificates?: Array<Certificates>;
-  publications?: Array<Publications>;
-  references?: Array<References>;
-}
-
-interface Currently {
-  title: string;
-  description: string;
-  skills?: Array<string>;
 }
 
 interface Basics {
@@ -58,47 +46,14 @@ interface Work {
   summary: string;
   responsibilities?: Array<string>;
   skills?: Array<string>;
-  highlights?: Highlight;
 }
 
 type DateStr = `${string}-${string}` | `${string}-${string}-${string}`;
-
-interface Volunteer {
-  organization: string;
-  position: string;
-  url: string;
-  startDate: DateStr;
-  endDate: DateStr;
-  summary: string;
-  highlights: Highlight;
-}
 
 interface Skills {
   name: string;
   level: string;
   keywords: Array<string>;
-}
-
-interface Awards {
-  title: string;
-  date: string;
-  awarder: string;
-  summary: string;
-}
-
-interface Certificates {
-  name: string;
-  date: DateStr;
-  issuer: string;
-  url: string;
-}
-
-interface Publications {
-  name: string;
-  publisher: string;
-  releaseDate: DateStr;
-  url: string;
-  summary: string;
 }
 
 interface Education {
@@ -136,23 +91,26 @@ type Language =
   | "Bengali"
   | string;
 
+interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
 interface Projects {
   name: string;
-  isActive: boolean;
+  slug?: string;
   description: string;
   highlights: Highlight;
-  url: string;
+  createdAt?: DateStr;
+  url?: string;
   github?: string;
+  skills?: Array<string>;
+  images?: Array<ProjectImage>;
 }
 
 interface Interests {
   name: string;
   keywords: Array<string>;
-}
-
-interface References {
-  name: string;
-  reference: string;
 }
 
 type Highlight = Array<string>;

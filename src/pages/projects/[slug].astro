@@ -1,0 +1,121 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageNav from "@/components/PageNav.astro";
+import ProjectGallery from "@/components/ProjectGallery.astro";
+import Git from "@/icons/git.astro";
+import Arrow from "@/icons/Arrow.astro";
+import { getSkillIcon } from "@/lib/skillIcons";
+import {
+  findProjectBySlug,
+  formatProjectDate,
+  projectSlug,
+} from "@/lib/projects";
+import { basics, projects } from "@cv";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: projectSlug(project) },
+  }));
+}
+
+const { slug } = Astro.params;
+const project = findProjectBySlug(slug ?? "");
+
+if (!project) {
+  throw new Error(`Unknown project: ${slug}`);
+}
+
+const { name } = basics;
+const images = project.images ?? [];
+const dateLabel = formatProjectDate(project.createdAt);
+---
+
+<Layout
+  title={`${project.name} — ${name}`}
+  description={project.description}
+>
+  <main class="relative mx-auto flex max-w-5xl flex-col gap-10 p-8 max-sm:py-16 md:p-16">
+    <PageNav backHref="/" backLabel="Back to CV" />
+
+    <header class="flex flex-col gap-4">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div class="flex min-w-0 flex-1 flex-col gap-2">
+          <h1 class="text-4xl font-bold tracking-tight">{project.name}</h1>
+          {
+            dateLabel && (
+              <time
+                datetime={project.createdAt}
+                class="text-sm font-medium text-skin-muted"
+              >
+                Created {dateLabel}
+              </time>
+            )
+          }
+          <p class="max-w-2xl text-sm text-skin-base">{project.description}</p>
+        </div>
+
+        <div class="flex shrink-0 flex-wrap gap-2">
+          {
+            project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center gap-1 rounded-md bg-skin-button-accent px-3 py-2 text-sm text-skin-inverted"
+              >
+                Live demo
+                <span class="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                  <Arrow />
+                </span>
+              </a>
+            )
+          }
+          {
+            project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm text-skin-muted ring-1 ring-skin-muted hover:text-skin-hue"
+              >
+                <Git />
+                GitHub
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      {
+        project.skills && project.skills.length > 0 && (
+          <ul class="flex flex-wrap gap-2" aria-label="Technologies">
+            {project.skills.map((skill) => {
+              const Icon = getSkillIcon(skill);
+              return (
+                <li class="flex items-center gap-1 rounded-md border border-skin-hue/30 bg-skin-hue/10 px-2 py-0.5 text-xs text-skin-hue">
+                  {Icon && <Icon />}
+                  <span>{skill}</span>
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+    </header>
+
+    {
+      project.highlights.length > 0 && (
+        <section class="flex flex-col gap-3">
+          <h3 class="text-2xl font-semibold tracking-tight">Highlights</h3>
+          <ul class="ml-4 list-disc space-y-1 text-sm text-skin-muted">
+            {project.highlights.map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <ProjectGallery images={images} projectName={project.name} />
+  </main>
+</Layout>

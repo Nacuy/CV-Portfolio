@@ -3,17 +3,19 @@ import Theme from "@/icons/themeSwitch.astro";
 ---
 
 <div class="no-print inline-flex items-center">
-  <div class="group/theme flex items-center gap-2">
+  <div
+    class="group/theme relative inline-flex items-center overflow-hidden rounded-md ring-1 ring-inset ring-skin-muted focus-within:ring-2 focus-within:ring-skin-hue"
+  >
     <label
       for="themeSwitch"
-      class="flex items-center gap-1 text-sm font-medium leading-6 text-skin-base transition-transform ease-in-out group-hover/theme:rotate-45"
+      class="flex shrink-0 cursor-pointer items-center py-1.5 pl-2.5 pr-4 text-skin-base transition-transform ease-in-out group-hover/theme:rotate-45"
     >
       <Theme />
     </label>
     <select
       id="themeSwitch"
       name="themeSwitch"
-      class="block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-skin-base ring-1 ring-inset ring-skin-muted focus:ring-2 focus:ring-skin-hue sm:text-sm sm:leading-6"
+      class="theme-select block min-w-[6.5rem] appearance-none border-0 bg-transparent py-1.5 pl-2 pr-10 text-skin-base sm:text-sm sm:leading-6"
     >
       <option value="system">System</option>
       <option value="dark">Dark</option>
@@ -24,6 +26,21 @@ import Theme from "@/icons/themeSwitch.astro";
   <style>
     :global(.dark) {
       color-scheme: dark;
+    }
+
+    .theme-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23787878' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.875rem center;
+      background-size: 1rem 1rem;
+    }
+
+    :global(.dark) .theme-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    .theme-select:focus {
+      outline: none;
     }
   </style>
 

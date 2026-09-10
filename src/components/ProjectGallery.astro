@@ -1,0 +1,107 @@
+---
+interface ImageItem {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  images: ImageItem[];
+  projectName: string;
+}
+
+const { images, projectName } = Astro.props;
+---
+
+{
+  images.length > 0 && (
+    <section class="flex flex-col gap-3">
+      <h3 class="text-2xl font-semibold tracking-tight">Screenshots</h3>
+      <p class="text-sm text-skin-muted">
+        Screenshots of the app interface in action.
+      </p>
+      <ul class="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {images.map((image, index) => (
+          <li>
+            <button
+              type="button"
+              class="group block w-full overflow-hidden rounded-md bg-skin-button-muted/50 text-left shadow-sm ring-1 ring-skin-muted transition-shadow hover:ring-skin-hue/40"
+              data-gallery-trigger
+              data-gallery-index={index}
+              aria-label={`Open screenshot: ${image.alt}`}
+            >
+              <img
+                src={image.src}
+                alt={image.alt}
+                class="aspect-[16/10] w-full object-cover object-top"
+              />
+              <span class="block px-3 py-2 text-xs text-skin-muted">
+                {image.alt}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<dialog
+  id="project-lightbox"
+  class="w-[min(96vw,1100px)] max-w-none rounded-lg bg-skin-fill p-0 text-skin-base shadow-xl ring-1 ring-skin-muted backdrop:bg-black/70"
+>
+  <div class="flex items-center justify-between gap-4 px-4 py-3">
+    <p id="lightbox-caption" class="text-sm text-skin-muted"></p>
+    <button
+      type="button"
+      id="lightbox-close"
+      class="rounded-md px-2 py-1 text-sm text-skin-muted ring-1 ring-skin-muted hover:text-skin-hue"
+    >
+      Close
+    </button>
+  </div>
+  <img
+    id="lightbox-image"
+    alt=""
+    class="max-h-[80vh] w-full bg-black/20 object-contain"
+  />
+</dialog>
+
+<script
+  type="application/json"
+  id="gallery-data"
+  set:html={JSON.stringify({ images, projectName })}
+/>
+
+<script>
+  type GalleryImage = { src: string; alt: string };
+
+  const dataEl = document.getElementById("gallery-data");
+  const dialog = document.getElementById("project-lightbox") as HTMLDialogElement | null;
+  const imageEl = document.getElementById("lightbox-image") as HTMLImageElement | null;
+  const captionEl = document.getElementById("lightbox-caption");
+  const closeBtn = document.getElementById("lightbox-close");
+
+  if (dataEl && dialog && imageEl && captionEl) {
+    const { images, projectName } = JSON.parse(dataEl.textContent || "{}") as {
+      images: GalleryImage[];
+      projectName: string;
+    };
+
+    document.querySelectorAll("[data-gallery-trigger]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const index = Number(button.getAttribute("data-gallery-index") || "0");
+        const image = images[index];
+        if (!image) return;
+        imageEl.src = image.src;
+        imageEl.alt = image.alt;
+        captionEl.textContent = `${projectName} — ${image.alt}`;
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

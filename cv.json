@@ -144,37 +144,98 @@
       ]
     }
   ],
-  "currently": [
-    {
-      "title": "Learning Java",
-      "description": "Using my holiday break to study Java fundamentals, object-oriented programming, and build small practice projects.",
-      "skills": ["Java"]
-    }
-  ],
   "projects": [
     {
+      "name": "HANS",
+      "slug": "hans",
+      "createdAt": "2026-09",
+      "description": "A school project that helps first-year students find HAN systems, guidelines, and campus info.",
+      "highlights": [
+        "Central dashboard for schedule, study progress, and school systems",
+        "Guides first-year students through BrightSpace, Osiris, MyX, and more",
+        "Built with React, Vite, TypeScript, and Tailwind CSS"
+      ],
+      "skills": ["React", "TypeScript", "Tailwind CSS"],
+      "url": "https://hans.yucanye.com/",
+      "github": "https://github.com/Nacuy/HANS",
+      "images": [
+        {
+          "src": "/projects/hans/dashboard.png",
+          "alt": "HANS student dashboard"
+        },
+        {
+          "src": "/projects/hans/systemen.png",
+          "alt": "HANS systems overview with BrightSpace, Osiris, and more"
+        }
+      ]
+    },
+    {
+      "name": "Emoji App",
+      "slug": "emoji-app",
+      "createdAt": "2025-07",
+      "description": "A fun emoji browser built with React Native and Expo, powered by a public emoji API.",
+      "highlights": [
+        "Fetches emoji data from a public online API",
+        "Built with React Native, Expo, and Tailwind (NativeWind)",
+        "State management using Zustand",
+        "Works as a Progressive Web App (PWA)"
+      ],
+      "skills": ["React Native", "Expo", "Tailwind CSS"],
+      "url": "https://emoji-app.yucanye.com/",
+      "github": "https://github.com/Nacuy/EmojiApp",
+      "images": [
+        {
+          "src": "/projects/emoji-app/home.png",
+          "alt": "Emoji App home screen"
+        }
+      ]
+    },
+    {
+      "name": "Smart Home Dashboard",
+      "slug": "smart-home-dashboard",
+      "createdAt": "2026-02",
+      "description": "A Laravel and React dashboard that simulates IoT device control without a live backend.",
+      "highlights": [
+        "Manage rooms, devices, routines, logs, and users in one dashboard",
+        "Built with Laravel, Inertia, React, TypeScript, and Tailwind CSS",
+        "Runs locally with Laravel Sail, MySQL, and Vite — not deployed"
+      ],
+      "skills": ["React", "TypeScript", "Laravel", "Tailwind CSS"],
+      "github": "https://github.com/FilterdWater/Smart-Home-Dashboard",
+      "images": [
+        {
+          "src": "/projects/smart-home-dashboard/devices.png",
+          "alt": "Devices page with toggles and color controls"
+        },
+        {
+          "src": "/projects/smart-home-dashboard/routines.png",
+          "alt": "Vacation routine with trigger days and actions"
+        }
+      ]
+    },
+    {
       "name": "Leenplaats",
-      "isActive": true,
+      "slug": "leenplaats",
+      "createdAt": "2025-05",
       "description": "A school project - a React Progressive Web App.",
       "highlights": [
         "Built with React and Tailwind CSS",
         "Responsive design and dark mode support",
         "Used Laravel as the backend"
       ],
+      "skills": ["React", "Tailwind CSS", "Laravel"],
       "url": "https://leenplaats.yucanye.com/",
-      "github": "https://github.com/FilterdWater/w5-leenplaats"
-    },
-    {
-      "name": "Emoji App",
-      "isActive": true,
-      "description": "A fun emoji app built with React Native and Expo.",
-      "highlights": [
-        "Built with React Native, Expo, and Tailwind (NativeWind)",
-        "State management using Zustand",
-        "Works as a Progressive Web App (PWA)"
-      ],
-      "url": "https://emoji-app.yucanye.com/",
-      "github": "https://github.com/Nacuy/EmojiApp"
+      "github": "https://github.com/FilterdWater/w5-leenplaats",
+      "images": [
+        {
+          "src": "/projects/leenplaats/home.png",
+          "alt": "Leenplaats landing page"
+        },
+        {
+          "src": "/projects/leenplaats/advertisements.png",
+          "alt": "Leenplaats advertisements listing"
+        }
+      ]
     }
   ],
   "skills": [

@@ -31,7 +31,7 @@ const responsibilitiesCollapseClass =
       
       return (
         <li
-          class="relative print:py-2"
+          class="relative print:break-inside-avoid print:py-2"
           {...(isPeek
             ? { ":class": "!showAll && 'max-sm:mb-4'" }
             : {})}
@@ -42,6 +42,7 @@ const responsibilitiesCollapseClass =
             aria-hidden="true"
           ></div>
           <div
+            class="print:!block print:!h-auto print:!overflow-visible"
             x-show={shouldShow}
             x-collapse.min.50px
             {...(isPeek
@@ -94,7 +95,7 @@ const responsibilitiesCollapseClass =
                   )}
 
                   {(responsibilities) && (
-                    <div class={responsibilitiesCollapseClass} :class="expanded ? 'after:hidden' : ''" x-show="expanded" x-collapse.min.50px>
+                    <div class={`${responsibilitiesCollapseClass} print:!block print:!overflow-visible`} :class="expanded ? 'after:hidden' : ''" x-show="expanded" x-collapse.min.50px>
                       <div class="flex flex-col gap-1">
                         <h4>Responsibilities:</h4>
                         <ul class="text-skin-muted [&>li]:ml-4 flex list-disc flex-col gap-2">
@@ -161,8 +162,8 @@ const responsibilitiesCollapseClass =
   </div>
 </Section>
 
-<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.17.6/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 
 <style>
   li::marker {

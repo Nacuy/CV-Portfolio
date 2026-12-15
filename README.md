@@ -14,5 +14,5 @@ Yucan Ye's online CV, built with Astro and Tailwind CSS. All CV content lives in
 
 ## Deploy
 
-Deployed to Cloudflare as static assets from `dist/` (see `wrangler.jsonc`).
+Deployed with Cloudflare Pages: build command `pnpm build`, output directory `dist`.
 

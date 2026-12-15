@@ -16,7 +16,6 @@ interface Basics {
   phone?: string;
   url: string;
   summary: string;
-  theme?: string;
   location: Location;
   profiles: Array<Profiles>;
 }
@@ -73,23 +72,7 @@ interface Languages {
   fluency: string;
 }
 
-type Language =
-  | "Spanish"
-  | "English"
-  | "German"
-  | "France"
-  | "Italian"
-  | "Korean"
-  | "Portuguese"
-  | "Chinese"
-  | "Arabic"
-  | "Dutch"
-  | "Finnish"
-  | "Russian"
-  | "Turkish"
-  | "Hindi"
-  | "Bengali"
-  | string;
+type Language = string;
 
 interface ProjectImage {
   src: string;

@@ -28,6 +28,7 @@
     {
       "name": "B302",
       "position": "Software Developer",
+      "url": "https://b302.nl/",
       "location_type": "Part-time",
       "location": "Arnhem, Netherlands",
       "startDate": "2026-09-01",
@@ -387,12 +388,6 @@
     {
       "language": "Chinese",
       "fluency": "Native Speaker"
-    }
-  ],
-  "interests": [
-    {
-      "name": "Technology",
-      "keywords": ["AI", "Blockchain", "Web Development"]
     }
   ],
   "education": [

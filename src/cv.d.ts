@@ -4,7 +4,6 @@ export interface CV {
   education: Array<Education>;
   skills: Array<Skills>;
   languages: Array<Languages>;
-  interests: Array<Interests>;
   projects: Array<Projects>;
 }
 
@@ -16,7 +15,6 @@ interface Basics {
   phone?: string;
   url: string;
   summary: string;
-  theme?: string;
   location: Location;
   profiles: Array<Profiles>;
 }
@@ -73,23 +71,7 @@ interface Languages {
   fluency: string;
 }
 
-type Language =
-  | "Spanish"
-  | "English"
-  | "German"
-  | "France"
-  | "Italian"
-  | "Korean"
-  | "Portuguese"
-  | "Chinese"
-  | "Arabic"
-  | "Dutch"
-  | "Finnish"
-  | "Russian"
-  | "Turkish"
-  | "Hindi"
-  | "Bengali"
-  | string;
+type Language = string;
 
 interface ProjectImage {
   src: string;
@@ -106,11 +88,6 @@ interface Projects {
   github?: string;
   skills?: Array<string>;
   images?: Array<ProjectImage>;
-}
-
-interface Interests {
-  name: string;
-  keywords: Array<string>;
 }
 
 type Highlight = Array<string>;

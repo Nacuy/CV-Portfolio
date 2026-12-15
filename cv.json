@@ -2,11 +2,10 @@
   "basics": {
     "name": "Yucan Ye",
     "label": "Full Stack Developer",
-    "image": "/me_photo.png",
+    "image": "/me_photo.jpg",
     "email": "yucanye05@gmail.com",
     "url": "https://www.linkedin.com/in/yucan-ye/",
-    "summary": "Enthusiastic Junior Full Stack Developer with hands-on experience in React, TypeScript, C#, Kotlin, and Flutter. Passionate about crafting clean, scalable web and mobile applications and continuously learning new technologies. Completed Software Development at Technova College and will start the HBO ICT program at HAN University of Applied Sciences in Arnhem in September 2026.",
-    "theme": "orange",
+    "summary": "Enthusiastic Junior Full Stack Developer with hands-on experience in React, TypeScript, C#, Kotlin, and Flutter. Passionate about crafting clean, scalable web and mobile applications and continuously learning new technologies. Currently studying HBO ICT at HAN University of Applied Sciences in Arnhem, after completing Software Development at Technova College.",
     "location": {
       "city": "Ede",
       "countryCode": "NL",
@@ -26,6 +25,22 @@
     ]
   },
   "work": [
+    {
+      "name": "B302",
+      "position": "Software Developer",
+      "url": "https://b302.nl/",
+      "location_type": "Part-time",
+      "location": "Arnhem, Netherlands",
+      "startDate": "2026-09-01",
+      "endDate": null,
+      "summary": "Maintaining existing web projects and building new features with React, Vite, and Laravel, with attention to security.",
+      "responsibilities": [
+        "Maintain and improve existing projects.",
+        "Build new features across the React frontend and Laravel backend.",
+        "Work on security improvements in existing applications."
+      ],
+      "skills": ["React", "Vite", "Laravel"]
+    },
     {
       "name": "Appec",
       "position": "App Developer",
@@ -373,12 +388,6 @@
     {
       "language": "Chinese",
       "fluency": "Native Speaker"
-    }
-  ],
-  "interests": [
-    {
-      "name": "Technology",
-      "keywords": ["AI", "Blockchain", "Web Development"]
     }
   ],
   "education": [
